@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chainmarket-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chainmarket
+      POSTGRES_PASSWORD: chainmarket
+      POSTGRES_DB: chainmarket
+    ports:
+      - "5432:5432"
+    volumes:
+      - chainmarket-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chainmarket -d chainmarket"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  chainmarket-postgres-data:
